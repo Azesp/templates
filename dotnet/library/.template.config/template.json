@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Azesp",
+  "classifications": [
+    "Library",
+    "Azesp"
+  ],
+  "identity": "Azesp.Library",
+  "name": "Azesp .NET 10 Library",
+  "shortName": "azesp-library",
+  "sourceName": "Azesp.Sample",
+  "preferNameDirectory": true
+}
