@@ -1,0 +1,45 @@
+name: Validate coding standards
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  naming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify naming rules
+        run: |
+          set -euo pipefail
+          dotnet new classlib -o "$RUNNER_TEMP/Naming"
+          cp foundation/.editorconfig "$RUNNER_TEMP/Naming/.editorconfig"
+          cd "$RUNNER_TEMP/Naming"
+          cat > Class1.cs <<'EOF'
+          public interface IContract
+          {
+          }
+
+          public class Sample
+          {
+              private int _value;
+              public int Value => _value;
+          }
+          EOF
+          dotnet format style --no-restore --verify-no-changes --diagnostics IDE1006 --severity warn
+          sed -i 's/IContract/Contract/g; s/_value/badField/g' Class1.cs
+          dotnet build
+          set +e
+          dotnet format style --no-restore --verify-no-changes --diagnostics IDE1006 --severity warn > "$RUNNER_TEMP/naming.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/naming.log"
+          test "$result" -eq 2
+          grep -q IDE1006 "$RUNNER_TEMP/naming.log"
