@@ -1,0 +1,2 @@
+# Library template
+Install: `dotnet new install ./dotnet/library`. Generate: `dotnet new azesp-library -n Azesp.Example -o example`. Run tests via the generated test project. Central package versions, nullable, deterministic builds and XML docs are enabled. This is a source template, not a published package. Foundation files are provisioned separately. CI generates, tests and packs a renamed library; no package publication.
