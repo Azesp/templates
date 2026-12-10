@@ -25,7 +25,7 @@ jobs:
         run: |
           test -f generated/.github/workflows/quality.yml
           grep -F 'tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj' generated/.github/workflows/quality.yml
-          grep -F '38a03bcfbf396e22409ca06ba3b67bc9768d778e' generated/.github/workflows/quality.yml
+          grep -F '4373577aa6c84c362a3604c63321edd49f74e20f' generated/.github/workflows/quality.yml
           if grep -F 'Azesp.Sample' generated/.github/workflows/quality.yml; then exit 1; fi
       - name: Collect generated project coverage
         run: dotnet test generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release --no-build --collect "XPlat Code Coverage" --logger trx --results-directory evidence
