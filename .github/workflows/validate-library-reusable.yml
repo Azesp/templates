@@ -8,15 +8,15 @@ permissions:
   contents: read
 jobs:
   test:
-    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   quality:
-    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   coverage:
-    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
     with:
       project: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   evidence:
@@ -41,17 +41,17 @@ jobs:
               assert int(ET.parse(report).getroot().attrib["lines-covered"]) > 0
           PY
   dependency-security:
-    uses: Azesp/devops/.github/workflows/dotnet-security.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    uses: Azesp/devops/.github/workflows/dotnet-security.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   sbom:
-    uses: Azesp/devops/.github/workflows/dotnet-sbom.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    uses: Azesp/devops/.github/workflows/dotnet-sbom.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
-      contract-ref: 9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+      contract-ref: 3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
   consolidate:
     if: always()
     needs: [test, quality, coverage, dependency-security, sbom]
-    uses: Azesp/devops/.github/workflows/consolidated-report.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    uses: Azesp/devops/.github/workflows/consolidated-report.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
     with:
       expected-categories: test code-quality coverage dependency-security sbom
