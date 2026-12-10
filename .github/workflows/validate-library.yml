@@ -24,6 +24,9 @@ jobs:
       - name: Verify generated quality workflow
         run: |
           test -f generated/.github/workflows/quality.yml
+          test -f generated/.github/workflows/publish-quality.yml
+          grep -F 'expected-categories: test code-quality coverage' generated/.github/workflows/quality.yml
+          grep -F 'expected-categories: test code-quality coverage' generated/.github/workflows/publish-quality.yml
           grep -F 'tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj' generated/.github/workflows/quality.yml
           grep -F '9481d68bba290c0ed0b28864cd6fbd8f0e9274c6' generated/.github/workflows/quality.yml
           if grep -F 'Azesp.Sample' generated/.github/workflows/quality.yml; then exit 1; fi
