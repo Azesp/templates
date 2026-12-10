@@ -19,22 +19,25 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet new install ./dotnet/library
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
-      - run: dotnet test generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release
+      - run: dotnet test --project generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release
       - run: dotnet pack generated/src/Azesp.Validation/Azesp.Validation.csproj -c Release --no-build -o packages
       - name: Verify generated quality workflow
         run: |
           test -f generated/.github/workflows/quality.yml
+          test -f generated/.github/workflows/publish-quality.yml
+          grep -F 'expected-categories: test code-quality coverage dependency-security sbom' generated/.github/workflows/quality.yml
+          grep -F 'expected-categories: test code-quality coverage dependency-security sbom' generated/.github/workflows/publish-quality.yml
           grep -F 'tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj' generated/.github/workflows/quality.yml
-          grep -F '4373577aa6c84c362a3604c63321edd49f74e20f' generated/.github/workflows/quality.yml
+          grep -F '90440a98592dbc0fe36b152b6d3d9b8d51111978' generated/.github/workflows/quality.yml
           if grep -F 'Azesp.Sample' generated/.github/workflows/quality.yml; then exit 1; fi
       - name: Collect generated project coverage
-        run: dotnet test generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release --no-build --collect "XPlat Code Coverage" --logger trx --results-directory evidence
+        run: dotnet test --project generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release --no-build --coverlet --coverlet-output-format cobertura --report-trx --results-directory evidence
       - name: Verify generated evidence
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
-          reports = list(Path("evidence").rglob("coverage.cobertura.xml"))
+          reports = list(Path("evidence").rglob("coverage.cobertura*.xml"))
           assert reports
           for report in reports:
               root = ET.parse(report).getroot()
