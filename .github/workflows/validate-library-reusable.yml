@@ -40,3 +40,9 @@ jobs:
           for report in reports:
               assert int(ET.parse(report).getroot().attrib["lines-covered"]) > 0
           PY
+  consolidate:
+    if: always()
+    needs: [test, quality, coverage]
+    uses: Azesp/devops/.github/workflows/consolidated-report.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    with:
+      expected-categories: test code-quality coverage
