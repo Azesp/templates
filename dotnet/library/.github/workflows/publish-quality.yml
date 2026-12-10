@@ -1,0 +1,16 @@
+name: Publish engineering quality
+on:
+  workflow_run:
+    workflows: [Engineering quality]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+jobs:
+  publish:
+    uses: Azesp/devops/.github/workflows/publish-quality-comment.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    with:
+      source-workflow: Engineering quality
+      source-workflow-path: .github/workflows/quality.yml
+      expected-categories: test quality coverage
