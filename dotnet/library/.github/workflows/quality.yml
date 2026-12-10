@@ -19,9 +19,18 @@ jobs:
     uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
     with:
       project: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+  dependency-security:
+    uses: Azesp/devops/.github/workflows/dotnet-security.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    with:
+      solution: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+  sbom:
+    uses: Azesp/devops/.github/workflows/dotnet-sbom.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
+    with:
+      solution: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+      contract-ref: 9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
   consolidate:
     if: always()
-    needs: [test, quality, coverage]
+    needs: [test, quality, coverage, dependency-security, sbom]
     uses: Azesp/devops/.github/workflows/consolidated-report.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
     with:
-      expected-categories: test code-quality coverage
+      expected-categories: test code-quality coverage dependency-security sbom
