@@ -1,0 +1,17 @@
+name: Engineering quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    with:
+      solution: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+  quality:
+    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    with:
+      solution: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
