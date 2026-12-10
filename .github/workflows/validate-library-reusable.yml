@@ -8,15 +8,15 @@ permissions:
   contents: read
 jobs:
   test:
-    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@4373577aa6c84c362a3604c63321edd49f74e20f
+    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   quality:
-    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@4373577aa6c84c362a3604c63321edd49f74e20f
+    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   coverage:
-    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@4373577aa6c84c362a3604c63321edd49f74e20f
+    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@9481d68bba290c0ed0b28864cd6fbd8f0e9274c6
     with:
       project: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   evidence:
