@@ -8,15 +8,15 @@ permissions:
   contents: read
 jobs:
   test:
-    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   quality:
-    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   coverage:
-    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978
     with:
       project: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   evidence:
@@ -35,23 +35,23 @@ jobs:
           assert list(root.rglob("*.trx"))
           assert list(root.rglob("index.html"))
           assert list(root.rglob("*.sarif"))
-          reports = list(root.rglob("coverage.cobertura.xml"))
+          reports = list(root.rglob("coverage.cobertura*.xml"))
           assert reports
           for report in reports:
               assert int(ET.parse(report).getroot().attrib["lines-covered"]) > 0
           PY
   dependency-security:
-    uses: Azesp/devops/.github/workflows/dotnet-security.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+    uses: Azesp/devops/.github/workflows/dotnet-security.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   sbom:
-    uses: Azesp/devops/.github/workflows/dotnet-sbom.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+    uses: Azesp/devops/.github/workflows/dotnet-sbom.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
-      contract-ref: 3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+      contract-ref: 90440a98592dbc0fe36b152b6d3d9b8d51111978
   consolidate:
     if: always()
     needs: [test, quality, coverage, dependency-security, sbom]
-    uses: Azesp/devops/.github/workflows/consolidated-report.yml@3f88840e5d7975f1eb25b046c5d6bac1fed5ae1c
+    uses: Azesp/devops/.github/workflows/consolidated-report.yml@90440a98592dbc0fe36b152b6d3d9b8d51111978
     with:
       expected-categories: test code-quality coverage dependency-security sbom
