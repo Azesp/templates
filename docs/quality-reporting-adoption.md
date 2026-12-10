@@ -1,0 +1,3 @@
+# Quality reporting adoption checklist
+
+Before generating a production repository, record the applicable test, coverage, code quality, security, SBOM, license, container and custom report categories. Use reviewed commit SHA pins from Azesp/devops. Configure least privilege and approved private contract access. Verify manual entry points, positive and negative gates, artifact publication and consolidated reporting in factory-sandbox. Never put secrets in reports. Record non-applicable categories with approval. Do not enable incomplete integrations as required checks. This checklist is provisional pending Azesp/azesp-governance#36 and Azesp/devops#18.
