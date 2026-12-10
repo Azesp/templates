@@ -20,3 +20,9 @@ jobs:
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
       - run: dotnet test generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release
       - run: dotnet pack generated/src/Azesp.Validation/Azesp.Validation.csproj -c Release --no-build -o packages
+      - name: Verify generated quality workflow
+        run: |
+          test -f generated/.github/workflows/quality.yml
+          grep -F 'tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj' generated/.github/workflows/quality.yml
+          grep -F '38a03bcfbf396e22409ca06ba3b67bc9768d778e' generated/.github/workflows/quality.yml
+          if grep -F 'Azesp.Sample' generated/.github/workflows/quality.yml; then exit 1; fi
