@@ -21,6 +21,8 @@ jobs:
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
       - run: dotnet test --project generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release
       - run: dotnet pack generated/src/Azesp.Validation/Azesp.Validation.csproj -c Release --no-build -o packages
+      - name: Verify generated PR template
+        run: diff -u .github/pull_request_template.md generated/.github/pull_request_template.md
       - name: Verify generated quality workflow
         run: |
           test -f generated/.github/workflows/quality.yml
