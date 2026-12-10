@@ -1,0 +1,46 @@
+name: Validate library reusable workflows
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    with:
+      solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+  quality:
+    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    with:
+      solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+  coverage:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    with:
+      project: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+      report_to_pr: false
+  evidence:
+    needs: [test, quality, coverage]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: dotnet-*
+          path: evidence
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path("evidence")
+          assert list(root.rglob("*.trx"))
+          assert list(root.rglob("index.html"))
+          assert list(root.rglob("*.sarif"))
+          reports = list(root.rglob("coverage.cobertura.xml"))
+          assert reports
+          for report in reports:
+              assert int(ET.parse(report).getroot().attrib["lines-covered"]) > 0
+          PY
