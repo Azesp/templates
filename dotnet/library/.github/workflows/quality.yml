@@ -15,3 +15,7 @@ jobs:
     uses: Azesp/devops/.github/workflows/dotnet-quality.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
     with:
       solution: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+  coverage:
+    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    with:
+      project: tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
