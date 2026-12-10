@@ -16,9 +16,13 @@ jobs:
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   coverage:
+    permissions:
+      contents: read
+      pull-requests: write
     uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
     with:
       project: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
+      report_to_pr: false
   evidence:
     needs: [test, quality, coverage]
     runs-on: ubuntu-latest
