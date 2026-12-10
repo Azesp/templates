@@ -8,21 +8,17 @@ permissions:
   contents: read
 jobs:
   test:
-    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    uses: Azesp/devops/.github/workflows/dotnet-build-test.yml@4373577aa6c84c362a3604c63321edd49f74e20f
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   quality:
-    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    uses: Azesp/devops/.github/workflows/dotnet-quality.yml@4373577aa6c84c362a3604c63321edd49f74e20f
     with:
       solution: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
   coverage:
-    permissions:
-      contents: read
-      pull-requests: write
-    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@38a03bcfbf396e22409ca06ba3b67bc9768d778e
+    uses: Azesp/devops/.github/workflows/dotnet-coverage.yml@4373577aa6c84c362a3604c63321edd49f74e20f
     with:
       project: dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj
-      report_to_pr: false
   evidence:
     needs: [test, quality, coverage]
     runs-on: ubuntu-latest
