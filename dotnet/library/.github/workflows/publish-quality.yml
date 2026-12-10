@@ -13,4 +13,4 @@ jobs:
     with:
       source-workflow: Engineering quality
       source-workflow-path: .github/workflows/quality.yml
-      expected-categories: test quality coverage
+      expected-categories: test code-quality coverage
