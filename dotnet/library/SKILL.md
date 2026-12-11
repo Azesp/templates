@@ -1,0 +1,11 @@
+---
+name: azesp-library-project
+description: Discover and continue this generated library using repository evidence.
+---
+# Project skill
+## Purpose and end goal
+This scaffold is a .NET library. Before product implementation, replace this generic purpose with the approved product-specific purpose, architecture, end goal and acceptance criteria. Do not treat scaffold creation as product completion.
+## Discovery
+Read local AGENTS.md, README.md, ARCHITECTURE.md, DECISIONS.md, STATUS.md, HANDOVER.md and ROADMAP.md as they become available. Missing required documents are initialization gaps, not permission to invent decisions. Follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and SKILL.md in central governance.
+## Continuation
+Inspect source, issues, open PRs and exact-head CI. Record verified achievements, blockers and next actions. Follow the four-PR ceiling per repository, ownership and review gates. No secrets or unapproved releases.
