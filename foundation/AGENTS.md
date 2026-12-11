@@ -1,2 +1,4 @@
 # Agent instructions
 Follow https://github.com/Azesp/azesp-governance/blob/main/AGENTS.md and applicable standards. Use focused PRs, validated merges and private artifacts. Update STATUS.md and HANDOVER.md. Never commit secrets.
+
+On Resume read current central governance AGENTS.md and HANDOVER.md, discover approved repositories dynamically, and verify local knowledge, CI, protection, ownership and actual access. Newly visible repositories are not automatically authorized. Batch independent eligible work across owning repositories; one active implementation PR per repository. Preserve logical commits; regular merge only, no squash, rebase merge or force-push. Codex never merges; independent ChatGPT review and routine eligible merge follow central governance. Record blockers and next action in HANDOVER.md. Do not grant permissions or bypass gates.
