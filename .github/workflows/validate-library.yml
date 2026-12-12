@@ -19,6 +19,8 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet new install ./dotnet/library
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
+      - name: Verify generated Resume instructions and branch validation
+        run: python3 scripts/test-resume-inheritance.py generated
       - run: dotnet test --project generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release
       - run: dotnet pack generated/src/Azesp.Validation/Azesp.Validation.csproj -c Release --no-build -o packages
       - name: Verify generated editor configuration
