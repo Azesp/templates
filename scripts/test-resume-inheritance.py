@@ -40,12 +40,15 @@ def verify(generated):
         require(result.returncode == (0 if allowed else 1), f"Unexpected result for {branch}")
 
     for prefix in ("codex", "chatgpt", "kiro", "opencode", "feature", "fix", "hotfix"):
+        check(prefix, False)
         check(prefix + "/31-check-template", True)
-        for suffix in ("0-zero", "01-leading", "31-Bad", "31-two--parts", "31-x/y"):
+        for suffix in ("", "0-zero", "01-leading", "31-Bad", "31-two--parts", "31-x/y", "31-x_"):
             check(prefix + "/" + suffix, False)
     check("dependabot/nuget/Example-1.2", True)
     check("docs/legacy", True)
-    print("Resume instructions and 44 branch cases passed")
+    check("", False)
+    check("codex-tools", True)
+    print("Resume instructions and 67 branch cases passed")
 
 
 if __name__ == "__main__":
