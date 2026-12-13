@@ -1,0 +1,22 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Azesp.Sample", "dotnet\library\src\Azesp.Sample\Azesp.Sample.csproj", "{62DDE752-00F4-5FE2-8759-E9B182608B68}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Azesp.Sample.Tests", "dotnet\library\tests\Azesp.Sample.Tests\Azesp.Sample.Tests.csproj", "{4E2CF9E4-5178-5289-9167-0E1C699F05E6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{62DDE752-00F4-5FE2-8759-E9B182608B68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62DDE752-00F4-5FE2-8759-E9B182608B68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62DDE752-00F4-5FE2-8759-E9B182608B68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62DDE752-00F4-5FE2-8759-E9B182608B68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E2CF9E4-5178-5289-9167-0E1C699F05E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E2CF9E4-5178-5289-9167-0E1C699F05E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E2CF9E4-5178-5289-9167-0E1C699F05E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E2CF9E4-5178-5289-9167-0E1C699F05E6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

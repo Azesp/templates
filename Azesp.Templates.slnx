@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="dotnet/library/src/Azesp.Sample/Azesp.Sample.csproj" />
+  <Project Path="dotnet/library/tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj" />
+</Solution>

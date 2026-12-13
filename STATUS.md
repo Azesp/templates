@@ -3,3 +3,6 @@ Repository provisioned. Implementation and runtime validation pending.
 
 ## Resume inheritance (#31)
 The library validation job checks live decision discovery instructions in the template root, foundation, library source and generated output. It executes the generated branch step against 67 cases.
+
+## Solution rollout (#37)
+Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Validate the repository and generated library solutions. Check renamed paths and reject a missing Debug mapping. Keep project-specific pack and coverage. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
