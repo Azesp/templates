@@ -21,7 +21,33 @@ jobs:
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
       - name: Verify generated Resume instructions and branch validation
         run: python3 scripts/test-resume-inheritance.py generated
-      - run: dotnet test --project generated/tests/Azesp.Validation.Tests/Azesp.Validation.Tests.csproj -c Release
+      - name: Validate generated solution membership
+        run: |
+          cd generated
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          solution = Path("Azesp.Validation.slnx")
+          projects = [p.attrib["Path"] for p in ET.parse(solution).iter("Project")]
+          assert sorted(projects) == sorted(str(p) for p in Path(".").rglob("*.csproj"))
+          assert all(Path(p).is_file() for p in projects)
+          PY
+          dotnet sln Azesp.Validation.slnx list > /tmp/azesp-slnx-projects
+          dotnet sln Azesp.Validation.sln list > /tmp/azesp-sln-projects
+          python3 - <<'PY'
+          from pathlib import Path
+          def projects(file):
+              return sorted(line.strip().replace(chr(92), "/") for line in Path(file).read_text().splitlines() if line.strip().endswith(".csproj"))
+          assert projects("/tmp/azesp-sln-projects") == projects("/tmp/azesp-slnx-projects")
+          assert len(projects("/tmp/azesp-sln-projects")) == 2
+          PY
+          for solution in Azesp.Validation.sln Azesp.Validation.slnx; do
+            dotnet restore "$solution"
+            for configuration in Debug Release; do
+              dotnet build "$solution" -c "$configuration" --no-restore --no-incremental
+              dotnet test --solution "$solution" -c "$configuration" --no-build
+            done
+          done
       - run: dotnet pack generated/src/Azesp.Validation/Azesp.Validation.csproj -c Release --no-build -o packages
       - name: Verify generated editor configuration
         run: diff -u dotnet/library/.editorconfig generated/.editorconfig
