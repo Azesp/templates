@@ -10,3 +10,5 @@ For every Resume retrieve live issue comments including governance #90 and linke
 Kiro and OpenCode use `kiro/<local-issue-id>-<slug>` and `opencode/<local-issue-id>-<slug>` respectively. Apply the same live issue/comment discovery, independent continuation, existing branch reuse, writer coordination and validation rules. Agent prefixes do not authorize writes or merges; existing role-specific merge restrictions remain in force.
 
 New human development branches use `feature/<local-issue-id>-<slug>`, `fix/<local-issue-id>-<slug>` or `hotfix/<local-issue-id>-<slug>`. Preserve existing active branches; do not rename them. Dependabot and other established automation prefixes are outside this format check. Legacy nonconforming branches require an explicit reviewed exception before enabling required enforcement.
+
+For every actionable finding follow the [mandatory Azesp review format](https://github.com/Azesp/azesp-governance/blob/main/planning/AGENT-REVIEW-PROTOCOL.md#actionable-findings). Preserve existing review and merge gates. Routine CI does not require branch protection. Honor configured rules and verify trusted revisions for privileged work.
