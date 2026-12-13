@@ -34,7 +34,16 @@ jobs:
           PY
           dotnet sln Azesp.Validation.slnx list > /tmp/azesp-slnx-projects
           dotnet sln Azesp.Validation.sln list > /tmp/azesp-sln-projects
-          diff -u <(grep '\.csproj
+          python3 - <<'PY'
+          from pathlib import Path
+          def projects(file):
+              return sorted(line.strip().replace(chr(92), "/") for line in Path(file).read_text().splitlines() if line.strip().endswith(".csproj"))
+          assert projects("/tmp/azesp-sln-projects") == projects("/tmp/azesp-slnx-projects")
+          assert len(projects("/tmp/azesp-sln-projects")) == 2
+          PY
+          dotnet restore Azesp.Validation.sln
+          dotnet build Azesp.Validation.sln -c Release --no-restore
+          dotnet test --solution Azesp.Validation.sln -c Release --no-build
           dotnet restore Azesp.Validation.slnx
           dotnet build Azesp.Validation.slnx -c Release --no-restore
       - run: dotnet test --solution generated/Azesp.Validation.slnx -c Release
