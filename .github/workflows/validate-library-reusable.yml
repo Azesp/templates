@@ -7,6 +7,39 @@ on:
 permissions:
   contents: read
 jobs:
+  solution-formats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Validate both solution formats using installed SDK
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          dotnet --list-sdks
+          dotnet --version
+          work=$(mktemp -d)
+          cd "$work"
+          for file in Azesp.Sample.sln Azesp.Sample.slnx; do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/Azesp/templates/$HEAD_SHA/dotnet/library/$file" -o "$file"
+          done
+          python3 - <<'PY'
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected = {'src/Azesp.Sample/Azesp.Sample.csproj', 'tests/Azesp.Sample.Tests/Azesp.Sample.Tests.csproj'}
+          classic = [p.replace(chr(92), '/') for p in re.findall(r'"([^"\n]+\.csproj)"', Path('Azesp.Sample.sln').read_text())]
+          modern = [p.attrib['Path'] for p in ET.parse('Azesp.Sample.slnx').iter('Project')]
+          assert sorted(classic) == sorted(modern) == sorted(expected)
+          for p in expected:
+              path = Path(p)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>')
+          PY
+          dotnet sln Azesp.Sample.sln list
+          dotnet sln Azesp.Sample.slnx list
+          echo "Solution parser and membership validated; generated build/test remain separate"
   build:
     uses: Azesp/devops/.github/workflows/dotnet-build.yml@4e62e1abbe9a12c8eb9c676b9af3225c3a4e270e
     with:
