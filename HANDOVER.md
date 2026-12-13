@@ -20,3 +20,5 @@ The owner-directed Governance #184/#185 compatibility run reuses the existing pi
 ## SOL-05/06/07 review corrections
 
 Codex interactive, issue #37. Reject unsupported SLNX attributes, nested projects, folder nesting and configuration overrides. Retain explicit Debug and Release Any CPU mappings in SLN and SDK defaults in SLNX. Validate tar inventory, Git object IDs, entry types and executable flags before executing any repository code. Reject unexpected or missing paths and compare the materialized tree. Canonical sources live in Azesp/azesp-governance under scripts/library-solutions. Run python3 scripts/check-solution-copies.py /path/to/sibling-checkouts from governance to detect drift.
+
+Governance #196 rollout for #16 and #31 aligns the repository and library PR templates with Azesp/.github#3. Generate Azesp.Validation, then run scripts/test-resume-inheritance.py on the output. Review discovery applies to foundation too. No workflow pins or new authority.

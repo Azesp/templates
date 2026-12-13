@@ -15,10 +15,33 @@ def require(condition, message):
         raise ValueError(message)
 
 
+LINK = "https://github.com/Azesp/azesp-governance/blob/main/planning/AGENT-REVIEW-PROTOCOL.md#actionable-findings"
+
+
+def review_fields(text):
+    for field in (LINK, "## Contribution and attribution", "## Reviewer checklist",
+                  "Reviewer identity: pending", "## Technical review findings",
+                  "Authors map IDs to fix commits", "resolve or reopen each ID",
+                  "## Automated engineering quality", "CI evidence pending."):
+        require(text.count(field) == 1, "Missing or duplicate review field: " + field)
+
+
 def verify(generated):
+    template = ".github/pull_request_template.md"
+    canonical = (ROOT / template).read_bytes()
+    for profile in (ROOT, LIBRARY, generated):
+        raw = (profile / template).read_bytes()
+        require(raw == canonical, "Review template drift")
+        review_fields(raw.decode())
+    for term in (LINK, "Reviewer identity: pending", "resolve or reopen each ID"):
+        try:
+            review_fields(canonical.decode().replace(term, ""))
+        except ValueError:
+            continue
+        raise AssertionError("Accepted missing field: " + term)
     for profile in (ROOT, ROOT / "foundation", LIBRARY, generated):
         instructions = (profile / "AGENTS.md").read_text()
-        for phrase in ("live issue comments", "governance #90", "linked owner decisions",
+        for phrase in (LINK, "live issue comments", "governance #90", "linked owner decisions",
                        "verify authority and scope", "continue independent eligible work",
                        "Reuse existing branches", "never rename or duplicate"):
             require(phrase in instructions, f"{profile}: missing {phrase}")
