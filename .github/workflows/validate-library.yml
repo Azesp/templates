@@ -24,9 +24,9 @@ jobs:
       - name: Validate generated solution membership
         run: |
           cd generated
-          python3 validate-solutions.py Azesp.Validation.sln
+          python3 -I validate-solutions.py Azesp.Validation.sln --test-omission
           test "$(grep -c 'solution: Azesp.Validation.sln$' .github/workflows/quality.yml)" = 5
-          grep -F 'Azesp.Validation.sln Azesp.Validation.slnx' .github/workflows/solutions.yml
+          grep -F 'solution: Azesp.Validation.slnx' .github/workflows/solutions.yml
           cp Azesp.Validation.sln missing.sln
           cp Azesp.Validation.slnx missing.slnx
           sed -i '/Debug|Any CPU.Build.0/d' missing.sln
