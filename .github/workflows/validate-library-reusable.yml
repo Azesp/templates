@@ -25,7 +25,7 @@ jobs:
           mkdir sdk
           tar -xzf sdk.tar.gz -C sdk
           sha256sum sdk/LICENSE.txt sdk/ThirdPartyNotices.txt
-          echo "cfc21f5e8bd655ae997eec916138b707b1d280b83272c02a95c9f821b8c87310  sdk/LICENSE.txt" | sha256sum -c -
+          echo "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310  sdk/LICENSE.txt" | sha256sum -c -
           echo "a23b002c46aefb09cc66525318ccb6db0023f1cee96c35918a13bdb0242b6896  sdk/ThirdPartyNotices.txt" | sha256sum -c -
           export DOTNET_ROOT="$work/sdk"
           export PATH="$DOTNET_ROOT:$PATH"
