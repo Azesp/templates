@@ -26,6 +26,21 @@ def review_fields(text):
         require(text.count(field) == 1, "Missing or duplicate review field: " + field)
 
 
+PREFLIGHT = (
+    "https://github.com/Azesp/azesp-governance/blob/main/planning/LOCAL-RESUME.md",
+    "AZESP_GOVERNANCE", "scripts/resume.ps1", "scripts/resume.sh",
+    "planning/managed-steering.json", "same fetched governance SHA",
+    "Preserve local changes and steering", "Stop affected writes",
+)
+
+
+def preflight(instructions, steering):
+    for term in PREFLIGHT:
+        require(instructions.count(term) == 1, "Missing or duplicate bootstrap reference: " + term)
+    require(steering.startswith("---\ninclusion: always\n---\n") and
+            "Local preflight in AGENTS.md" in steering, "Missing local Kiro preflight")
+
+
 def verify(generated):
     template = ".github/pull_request_template.md"
     canonical = (ROOT / template).read_bytes()
@@ -41,6 +56,16 @@ def verify(generated):
         raise AssertionError("Accepted missing field: " + term)
     for profile in (ROOT, ROOT / "foundation", LIBRARY, generated):
         instructions = (profile / "AGENTS.md").read_text()
+        steering = (profile / ".kiro/steering/governance.md").read_text()
+        preflight(instructions, steering)
+        for bad, adapter in [(instructions.replace(term, "obsolete"), steering) for term in PREFLIGHT] + [
+            (instructions, ""), (instructions, steering.replace("always", "manual"))
+        ]:
+            try:
+                preflight(bad, adapter)
+            except ValueError:
+                continue
+            raise AssertionError(f"{profile}: accepted incomplete bootstrap instructions")
         for phrase in (LINK, "live issue comments", "governance #90", "linked owner decisions",
                        "verify authority and scope", "continue independent eligible work",
                        "Reuse existing branches", "never rename or duplicate"):

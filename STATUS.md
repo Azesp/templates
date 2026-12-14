@@ -14,3 +14,6 @@ Codex review follow-up for SOL-01 and SOL-02 on #37. Recheck current CI and requ
 Codex interactive, issue #37. Regression coverage updated. Recheck CI and obtain fresh independent review on the new head.
 
 Governance #196 rollout for #16 and #31 aligns the repository and library PR templates with Azesp/.github#3. Generate Azesp.Validation, then run scripts/test-resume-inheritance.py on the output. Review discovery applies to foundation too. No workflow pins or new authority.
+
+## Bootstrap inheritance (#31)
+Local preflight pointers cover the foundation and generated library. Activation in pinned factory consumers awaits a separately reviewed revision update.
