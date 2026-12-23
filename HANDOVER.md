@@ -25,3 +25,7 @@ Governance #196 rollout for #16 and #31 aligns the repository and library PR tem
 
 ## Bootstrap references (#31)
 Reproduce with dotnet new install ./dotnet/library, generate azesp-library in a fresh directory and run scripts/test-resume-inheritance.py against that path. Recheck the central private foundation pin after review. Public empty-profile rules and production pins remain unchanged.
+
+## Reporting #13
+
+Codex interactive. python3 scripts/test-reporting-inheritance.py dotnet/library passed. Check generated clean build in Actions. Verify exact-head CI and downloads before acceptance. Independent review required. Order Governance, DevOps, Sandbox, Templates, then consumer pins.

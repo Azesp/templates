@@ -8,3 +8,22 @@ node_modules/
 *.user
 *.pfx
 *.pem
+
+# Local execution evidence belongs in CI artifacts
+TestResults/
+coverage/
+dist/
+*.trx
+*.log
+*.binlog
+*.cobertura.xml
+build-report/
+test-results/
+*-envelope/
+*-report.html
+*-report.md
+*-summary.json
+*-details.json
+engineering-evidence/
+consolidated/
+__pycache__/

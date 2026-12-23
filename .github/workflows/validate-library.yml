@@ -19,6 +19,8 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet new install ./dotnet/library
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
+      - name: Check shared reporting inheritance and output hygiene
+        run: python3 scripts/test-reporting-inheritance.py generated
       - name: Verify generated Resume instructions and branch validation
         run: python3 scripts/test-resume-inheritance.py generated
       - name: Validate generated solution membership
@@ -96,12 +98,13 @@ jobs:
               root = ET.parse(report).getroot()
               assert int(root.attrib["lines-valid"]) > 0
               assert int(root.attrib["lines-covered"]) > 0
-          assert list(Path("evidence").rglob("*.trx"))
+          cases = [ET.parse(path) for path in Path("evidence").rglob("*.trx")]
+          assert cases and any("The library reports its generated assembly name." in list(case.getroot().itertext()) for case in cases)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: generated-library-evidence
-          path: evidence/
+          path: evidence/**/coverage.cobertura*.xml
           retention-days: 14
           if-no-files-found: error

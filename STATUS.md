@@ -17,3 +17,7 @@ Governance #196 rollout for #16 and #31 aligns the repository and library PR tem
 
 ## Bootstrap inheritance (#31)
 Local preflight pointers cover the foundation and generated library. Activation in pinned factory consumers awaits a separately reviewed revision update.
+
+## Reporting #13
+
+Exercise generated library wiring and ignore rules, require Description in actual TRX, and withhold raw TRX from template validation uploads. Detailed pin adoption remains blocked on DevOps 84, Sandbox 51 and independent review.
