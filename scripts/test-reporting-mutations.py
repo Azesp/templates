@@ -60,3 +60,17 @@ for key in ("testId", "executionId", "outcome"):
     result.set(key, "invalid")
     reject(verify_metadata, root)
     result.set(key, original)
+
+# Native TRX can encode description and category directly on the definition.
+test = root.find(".//{*}UnitTest")
+for prop in list(props):
+    if prop.findtext("Key") in ("Description", "Category"):
+        props.remove(prop)
+description = ET.SubElement(test, "Description")
+description.text = EXPECTED["Description"]
+category = ET.SubElement(test, "TestCategory")
+ET.SubElement(category, "TestCategoryItem", TestCategory="Unit")
+verify_metadata(root)
+test.remove(description)
+root.append(description)
+reject(verify_metadata, root)

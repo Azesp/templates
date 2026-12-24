@@ -21,12 +21,12 @@ def verify_metadata(root):
             or execution.get("id") != result.get("executionId")
             or result.get("outcome") != "Passed"):
         raise ValueError("Missing passing LibraryLoads execution")
-    traits = {}
-    for prop in test.findall("./{*}Properties/{*}Property"):
+    traits = {"Description": [node.text for node in test.findall("{*}Description")]}
+    for prop in test.findall(".//{*}Property"):
         key = prop.findtext("{*}Key")
         if key in EXPECTED:
             traits.setdefault(key, []).append(prop.findtext("{*}Value"))
-    for item in test.findall("./{*}TestCategory/{*}TestCategoryItem"):
+    for item in test.findall(".//{*}TestCategoryItem"):
         traits.setdefault("Category", []).append(item.get("TestCategory"))
     for key, expected in EXPECTED.items():
         if set(traits.get(key, [])) != {expected}:
