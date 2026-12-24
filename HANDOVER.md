@@ -25,3 +25,11 @@ Governance #196 rollout for #16 and #31 aligns the repository and library PR tem
 
 ## Bootstrap references (#31)
 Reproduce with dotnet new install ./dotnet/library, generate azesp-library in a fresh directory and run scripts/test-resume-inheritance.py against that path. Recheck the central private foundation pin after review. Public empty-profile rules and production pins remain unchanged.
+
+## Reporting #13
+
+Codex interactive. python3 scripts/test-reporting-inheritance.py dotnet/library passed. Check generated clean build in Actions. Verify exact-head CI and downloads before acceptance. Independent review required. Order Governance, DevOps, Sandbox, Templates, then consumer pins.
+
+## Templates #41 review corrections
+
+TPL-41-01 and TPL-41-02 now check all nine reusable calls, failure consolidation, isolated publication and the passing LibraryLoads execution with three required traits. Run both scripts/test-reporting-inheritance.py and scripts/test-reporting-mutations.py with the generated directory. Local source-template fixtures passed. Verify native TRX via Validate library template and inspect consolidated evidence before independent re-review. Raw TRX remains private. No pin migration.
