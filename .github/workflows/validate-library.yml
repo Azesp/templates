@@ -20,7 +20,9 @@ jobs:
       - run: dotnet new install ./dotnet/library
       - run: dotnet new azesp-library -n Azesp.Validation -o generated
       - name: Check shared reporting inheritance and output hygiene
-        run: python3 scripts/test-reporting-inheritance.py generated
+        run: |
+          python3 scripts/test-reporting-inheritance.py generated
+          python3 -B scripts/test-reporting-mutations.py generated
       - name: Verify generated Resume instructions and branch validation
         run: python3 scripts/test-resume-inheritance.py generated
       - name: Validate generated solution membership
@@ -98,9 +100,8 @@ jobs:
               root = ET.parse(report).getroot()
               assert int(root.attrib["lines-valid"]) > 0
               assert int(root.attrib["lines-covered"]) > 0
-          cases = [ET.parse(path) for path in Path("evidence").rglob("*.trx")]
-          assert cases and any("The library reports its generated assembly name." in list(case.getroot().itertext()) for case in cases)
           PY
+          python3 scripts/verify_metadata.py evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

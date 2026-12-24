@@ -21,3 +21,7 @@ Local preflight pointers cover the foundation and generated library. Activation 
 ## Reporting #13
 
 Exercise generated library wiring and ignore rules, require Description in actual TRX, and withhold raw TRX from template validation uploads. Detailed pin adoption remains blocked on DevOps 84, Sandbox 51 and independent review.
+
+## Templates #41 review corrections
+
+TPL-41-01 and TPL-41-02 now check all nine reusable calls, failure consolidation, isolated publication and the passing LibraryLoads execution with three required traits. Run both scripts/test-reporting-inheritance.py and scripts/test-reporting-mutations.py with the generated directory. Local source-template fixtures passed. Verify native TRX via Validate library template and inspect consolidated evidence before independent re-review. Raw TRX remains private. No pin migration.
